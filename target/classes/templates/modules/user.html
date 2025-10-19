@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="content">
+  <div class="container mt-4">
+    <div class="card shadow p-4">
+      <h4 class="mb-3 text-primary">Gestión de Usuarios</h4>
+
+      <!-- Formulario -->
+      <form id="form-usuario" th:object="${usuario}" class="row g-2">
+        <div class="col-md-3">
+          <input class="form-control" th:field="*{nombre}" placeholder="Nombre" required>
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" th:field="*{correo}" placeholder="Correo" required>
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" th:field="*{password}" placeholder="Contraseña" required>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select" th:field="*{role}" required>
+            <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.descripcion}"></option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button type="submit" class="btn btn-primary w-100">+</button>
+        </div>
+      </form>
+
+      <!-- Tabla de usuarios -->
+      <table class="table mt-3 table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="usuarios-table">
+          <tr th:each="u : ${listaUsuarios}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.nombre}"></td>
+            <td th:text="${u.correo}"></td>
+            <td th:text="${u.role.nombre}"></td>
+            <td>
+              <button class="btn btn-danger btn-sm btn-eliminar" th:data-id="${u.id}">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const mainContent = document.getElementById("main-content");
+
+// Guardar usuario
+document.getElementById("form-usuario").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  fetch("/modules/user/guardar", { method: "POST", body: formData })
+    .then(resp => resp.text())
+    .then(html => { mainContent.innerHTML = html; })
+    .catch(err => console.error(err));
+});
+
+// Eliminar usuario
+document.addEventListener("click", function(e) {
+  if(e.target && e.target.classList.contains("btn-eliminar")) {
+    const id = e.target.getAttribute("data-id");
+    if(confirm("¿Desea eliminar este usuario?")) {
+      fetch(`/modules/user/eliminar/${id}`)
+        .then(resp => resp.text())
+        .then(html => { mainContent.innerHTML = html; })
+        .catch(err => console.error(err));
+    }
+  }
+});
+</script>
+</body>
+</html>

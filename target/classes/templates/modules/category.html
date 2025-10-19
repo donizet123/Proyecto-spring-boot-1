@@ -1,0 +1,42 @@
+<div th:fragment="content"> 
+  <div class="container mt-4">
+    <div class="card shadow p-4">
+      <h4 class="mb-3 text-primary">Gestión de Categorías</h4>
+
+      <!-- Formulario -->
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input type="text" class="form-control" id="nombre" placeholder="Nombre de categoría" required>
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control" id="descripcion" placeholder="Descripción">
+        </div>
+        <div class="col-md-2">
+          <button type="button" class="btn btn-primary w-100" id="btnGuardar">+</button>
+        </div>
+      </div>
+
+      <!-- Tabla -->
+      <table class="table mt-3 table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${listaCategorias}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.nombre}"></td>
+            <td th:text="${c.descripcion}"></td>
+            <td>
+              <button class="btn btn-danger btn-sm btn-eliminar-cat" th:data-id="${c.id}">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Asegúrate de tener el script al final -->
+<script src="/js/modules.js"></script>

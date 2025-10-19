@@ -1,0 +1,68 @@
+/* ===== Estilos para la página de Gestión de Usuarios ===== */
+
+/* Título principal */
+.card-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Botón principal */
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+/* Estilo de tabla */
+.table {
+  margin-top: 15px;
+}
+.table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tarjeta general */
+.card {
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Efecto al pasar sobre filas */
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s;
+}
+
+/* Input y select */
+.form-control,
+.form-select {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+
+/* modal*/
+.card {
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.table th {
+  text-align: center;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+.modal-content {
+  border-radius: 10px;
+}
